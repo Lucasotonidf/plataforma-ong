@@ -1,122 +1,383 @@
-/* ===========================
-   CSS Básico para Plataforma ONG
-=========================== */
-
-/* Fonte e fundo do site */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f5f5f5;
-    margin: 0;
-    padding: 0;
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-/* Header */
+/* ===========================
+   DESIGN SYSTEM
+   =========================== */
+:root {
+  /* Paleta de cores */
+  --cor1: #1E90FF; /* azul primário */
+  --cor2: #FFD700; /* amarelo secundário */
+  --cor3: #FF4500; /* laranja */
+  --cor4: #32CD32; /* verde */
+  --cor5: #FF69B4; /* rosa */
+  --cor6: #8A2BE2; /* roxo */
+  --cor7: #F5F5F5; /* neutra clara */
+  --cor8: #333333; /* neutra escura */
+
+  /* Tipografia */
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 20px;
+  --font-xl: 28px;
+
+  /* Espaçamento modular */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+}
+
+/* ===========================
+   BODY
+   =========================== */
+body {
+  background-color: var(--cor7);
+  color: var(--cor8);
+  line-height: 1.6;
+}
+
+/* ===========================
+   HEADER & MENU
+   =========================== */
 header {
-    text-align: center;
-    background-color: #2E8B57;
-    color: white;
-    padding: 20px 0;
+  background-color: var(--cor1);
+  color: white;
+  padding: var(--space-16);
+  text-align: center;
 }
 
 header h1 {
-    margin: 0;
+  font-size: var(--font-xl);
+  margin-bottom: var(--space-8);
 }
 
-/* Navegação */
 nav {
-    margin-top: 10px;
+  position: relative;
 }
 
-nav a {
-    margin: 0 15px;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
+.menu {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
 }
 
-nav a:hover {
-    text-decoration: underline;
+.menu li a {
+  color: white;
+  text-decoration: none;
+  padding: var(--space-8) var(--space-16);
+  border-radius: 4px;
+  transition: background 0.3s;
 }
 
-/* Seções principais */
-main {
-    padding: 20px;
+.menu li a:hover,
+.menu li a:focus {
+  background-color: var(--cor2);
+  color: var(--cor8);
 }
 
+/* Hamburger Menu para mobile */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  position: absolute;
+  right: var(--space-16);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger span {
+  height: 3px;
+  width: 25px;
+  background-color: white;
+  margin-bottom: 5px;
+  border-radius: 2px;
+}
+
+/* ===========================
+   SEÇÕES
+   =========================== */
 section {
-    margin-bottom: 30px;
-    background-color: #ffffff;
-    padding: 15px;
-    border-radius: 8px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: var(--space-32) var(--space-16);
+  text-align: center;
 }
 
-/* Títulos */
-h2 {
-    color: #2E8B57;
-    margin-bottom: 15px;
+section h2 {
+  font-size: var(--font-lg);
+  margin-bottom: var(--space-16);
 }
 
-h3 {
-    color: #333333;
-    margin-top: 15px;
+section img {
+  max-width: 300px;
+  height: auto;
+  margin-top: var(--space-16);
+  border-radius: 8px;
 }
 
-/* Parágrafos */
-p {
-    line-height: 1.6;
+/* ===========================
+   CARDS DE PROJETOS
+   =========================== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-16);
+  margin-top: var(--space-16);
 }
 
-/* Listas */
-ul {
-    list-style-type: disc;
-    padding-left: 20px;
+.card {
+  background-color: white;
+  padding: var(--space-16);
+  border-radius: 8px;
+  box-shadow: 0 0 8px rgba(0,0,0,0.1);
 }
 
-/* Imagens */
-main img {
-    display: block;
-    margin: 10px auto;
-    max-width: 100%;
-    height: auto;
-    border-radius: 5px;
+.card h3 {
+  margin: var(--space-8) 0;
+  font-size: var(--font-md);
 }
 
-/* Formulário */
-form label {
-    display: block;
-    margin-top: 10px;
-    font-weight: bold;
+.card p {
+  font-size: var(--font-sm);
 }
 
-form input, form button {
-    width: 100%;
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    box-sizing: border-box;
+/* ===========================
+   BOTOES
+   =========================== */
+button {
+  padding: var(--space-8) var(--space-16);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: var(--cor1);
+  color: white;
+  font-size: var(--font-sm);
+  transition: background 0.3s;
 }
 
-form button {
-    background-color: #2E8B57;
-    color: white;
-    border: none;
-    cursor: pointer;
-    margin-top: 15px;
+button:hover {
+  background-color: var(--cor2);
+  color: var(--cor8);
 }
 
-form button:hover {
-    background-color: #246b44;
+button:disabled {
+  background-color: var(--cor7);
+  color: var(--cor8);
+  cursor: not-allowed;
 }
 
-/* Footer */
+/* ===========================
+   BADGES / TAGS
+   =========================== */
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background-color: var(--cor2);
+  color: var(--cor8);
+  border-radius: 4px;
+  font-size: var(--font-xs);
+  margin: var(--space-4);
+}
+
+/* ===========================
+   RODAPÉ
+   =========================== */
 footer {
-    text-align: center;
-    padding: 15px 0;
-    background-color: #2E8B57;
-    color: white;
-    position: relative;
-    bottom: 0;
-    width: 100%;
+  background-color: var(--cor1);
+  color: white;
+  text-align: center;
+  padding: var(--space-16);
+  margin-top: var(--space-32);
 }
+
+/* ===========================
+   BREAKPOINTS RESPONSIVOS
+   =========================== */
+@media (max-width: 1200px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 992px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .cards { grid-template-columns: 1fr; }
+  .menu { flex-direction: column; display: none; }
+  .hamburger { display: flex; }
+}
+
+@media (max-width: 576px) {
+  header h1 { font-size: var(--font-lg); }
+}
+
+@media (max-width: 400px) {
+  section img { max-width: 100%; }
+}
+/* Dropdown */
+.submenu {
+  position: relative;
+}
+
+.submenu .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: var(--cor1);
+  list-style: none;
+  padding: var(--space-8) 0;
+  min-width: 150px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.submenu .dropdown li a {
+  padding: var(--space-8) var(--space-16);
+  display: block;
+}
+
+.submenu:hover .dropdown {
+  display: block;
+}
+/* Grid de 12 colunas */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -16px; /* ajuste conforme suas variáveis de espaçamento */
+  margin-right: -16px;
+}
+
+.col {
+  padding-left: 16px;
+  padding-right: 16px;
+  flex: 0 0 100%; /* padrão mobile: 1 coluna */
+}
+
+@media (min-width: 576px) { .col-sm-6 { flex: 0 0 50%; } }
+@media (min-width: 768px) { .col-md-4 { flex: 0 0 33.333%; } }
+@media (min-width: 992px) { .col-lg-3 { flex: 0 0 25%; } }
+@media (min-width: 1200px) { .col-xl-2 { flex: 0 0 16.666%; } }
+/* Cards */
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 1.2rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  background-color: #007BFF;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+/* Grid de 12 colunas */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: -16px;
+  margin-right: -16px;
+}
+
+.col {
+  padding-left: 16px;
+  padding-right: 16px;
+  flex: 0 0 100%; /* Mobile padrão */
+}
+
+@media (min-width: 768px) { .col-md-4 { flex: 0 0 33.333%; } }
+@media (min-width: 992px) { .col-lg-3 { flex: 0 0 25%; } }
+
+/* Cards */
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card h3 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+
+.card p {
+  font-size: 0.95rem;
+}
+
+/* Badges */
+.badge {
+  display: inline-block;
+  background-color: #007BFF;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+/* Dropdown submenu */
+.submenu {
+  position: relative;
+}
+
+.submenu .dropdown {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #007BFF;
+  list-style: none;
+  padding: 8px 0;
+  min-width: 150px;
+  border-radius: 4px;
+  z-index: 10;
+}
+
+.submenu:hover .dropdown {
+  display: block;
+}
+
+.submenu .dropdown li a {
+  padding: 8px 16px;
+  display: block;
+  color: white;
+  text-decoration: none;
+}
+
