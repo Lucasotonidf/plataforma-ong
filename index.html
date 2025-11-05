@@ -5,31 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ONG Esperança Viva</title>
   <link rel="stylesheet" href="css/style.css">
-
 </head>
 <body>
 
   <header>
     <h1>ONG Esperança Viva</h1>
-    <img src="imagens/esperanca viva.jpg" alt="Equipe da ONG Esperança Viva" width="600">
     <nav>
-      <a href="index.html">Início</a> |
-      <a href="projetos.html">Projetos</a> |
-      <a href="cadastro.html">Cadastro</a>
+      <ul class="menu">
+        <li><a href="#" data-page="inicio">Início</a></li>
+        <li><a href="#" data-page="projetos">Projetos</a></li>
+        <li><a href="#" data-page="cadastro">Cadastro</a></li>
+        <li>
+          <a href="#">Como Ajudar</a>
+          <ul class="submenu">
+            <li><a href="#">Doações</a></li>
+            <li><a href="#">Voluntários</a></li>
+            <li><a href="#">Parcerias</a></li>
+          </ul>
+        </li>
+      </ul>
     </nav>
   </header>
 
-  <main>
-    <section>
-      <h2>Quem Somos</h2>
-      <img src="imagens/quem somos.jpg" alt="Voluntários da ONG em ação" width="400">
-      <p>Somos uma organização sem fins lucrativos dedicada a ajudar famílias em situação de vulnerabilidade.</p>
-    </section>
+  <main id="conteudo">
+    <!-- Conteúdo dinâmico será carregado aqui -->
   </main>
 
   <footer>
     <p>&copy; 2025 ONG Esperança Viva</p>
   </footer>
 
+  <script src="js/script.js"></script>
 </body>
 </html>
